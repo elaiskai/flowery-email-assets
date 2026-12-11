@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowery - kaip veikia gimtadienio priminimų srautas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1724;color:#e8edf4;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+header{padding:26px 28px 18px;background:#446084;}
+header h1{margin:0 0 6px;font-size:23px;letter-spacing:.2px}
+header p{margin:0;color:#cfdbea;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:10px 18px 70px}
+.step{background:#172234;border:1px solid #223047;border-radius:14px;padding:24px 26px;margin:20px 0;
+      opacity:.18;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.step.on{opacity:1;transform:none}
+.step h2{margin:0 0 14px;font-size:19px;color:#fff}
+.step h2 .n{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;
+            background:#d26e4b;color:#fff;border-radius:50%;font-size:14px;margin-right:9px}
+p{line-height:1.6;color:#c6d2e2;font-size:15px;margin:0 0 12px}
+p.big{font-size:17px;color:#eef3fa}
+.note{font-size:13px;color:#8fa0b8}
+b{color:#fff}
+.hi{color:#f0a868}
+.ok{color:#8fc96b}
+.mono,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.card{background:#101a29;border:1px solid #243246;border-radius:10px;padding:14px 16px;margin:10px 0 14px}
+.card.small pre{font-size:12.5px}
+.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #1b2636;font-size:13.5px}
+.row:last-child{border:0}
+.k{color:#7f90a8}
+.v{color:#dfe8f4}
+pre{margin:0;white-space:pre-wrap;font-size:13px;line-height:1.55;color:#cfe0d6}
+.term{background:#0b1220;border:1px solid #223047;border-radius:10px;overflow:hidden;margin:12px 0}
+.t-head{background:#1a2740;padding:7px 14px;font-size:12px;color:#9fb2cc;letter-spacing:.4px}
+.term pre{padding:14px 16px}
+.stats{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.stats div{flex:1;min-width:150px;background:#101a29;border:1px solid #243246;border-radius:10px;padding:14px}
+.stats b{display:block;font-size:27px;color:#f0a868}
+.stats span{font-size:12.5px;color:#8fa0b8}
+.tl{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:8px 2px 14px}
+.tl-item{min-width:168px;background:#101a29;border:1px solid #243246;border-radius:10px;padding:10px;
+         opacity:0;transform:translateY(10px);transition:all .45s ease}
+.tl-item img{width:100%;border-radius:6px;display:block;max-height:230px;object-fit:cover;object-position:top}
+.tl-when{font-size:12px;color:#f0a868;margin-top:8px;font-weight:700}
+.tl-sub{font-size:12px;color:#9fb2cc;line-height:1.4;margin-top:3px}
+.tl-arrow{min-width:78px;text-align:center;font-size:11.5px;color:#8fa0b8;opacity:0;transition:all .45s ease}
+.tl-arrow:after{content:"";display:block;height:2px;background:#33455f;margin-top:6px}
+.tl-arrow.final{color:#8fc96b}
+.tl .on{opacity:1;transform:none}
+.cake{min-width:130px;display:flex;align-items:center;justify-content:center;background:#17301d;border-color:#2c5134}
+.cake-ico{font-size:14px;color:#9fe08a;font-weight:700;text-align:center;padding:26px 8px}
+.two{display:flex;gap:12px;flex-wrap:wrap}
+.box{flex:1;min-width:210px;border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.5}
+.box b{display:block;margin-bottom:6px}
+.bad{background:#2a1a1c;border:1px solid #543035;color:#e4b9bd}
+.good{background:#16281c;border:1px solid #2c5134;color:#b9e0c3}
+.todo .t{display:flex;gap:12px;align-items:flex-start;background:#101a29;border:1px solid #243246;
+         border-radius:10px;padding:13px 15px;margin-bottom:9px;font-size:14px;color:#cfdbea;line-height:1.5}
+.todo .n{flex:none;width:24px;height:24px;line-height:24px;text-align:center;background:#446084;
+         border-radius:50%;font-size:13px;color:#fff}
+.off{color:#e58f8f;font-family:ui-monospace,monospace;font-size:13px}
+footer{max-width:860px;margin:0 auto;padding:0 18px 60px;color:#7f90a8;font-size:13px}
+</style></head><body>
+<header>
+  <h1>Kaip srautas pats įsijungia tinkamu laiku tinkamam žmogui</h1>
+  <p>Flowery · gimtadienio priminimai · paruošta 2026-12-11</p>
+</header>
+<main><section class="step"><h2><span class="n">1</span>Problema</h2>
+<p class="big">Gėlės perkamos <b>tą pačią dieną</b>. Tad vienintelis klausimas, kuris
+realiai lemia pirkimą, yra <b>kada</b> laiškas ateina.</p>
+<p>Jurgio užsakymų faile matyti, kada kiekvienas klientas pirko gėles konkrečiai progai.
+Ta proga kartojasi kasmet. Vadinasi, mes žinome, kada tam žmogui gėlių prireiks vėl.</p>
+<div class="stats">
+  <div><b>9 098</b><span>kontaktai su proga</span></div>
+  <div><b>4 071</b><span>iš jų gauna laiškus</span></div>
+  <div><b>~13</b><span>progų kiekvieną dieną</span></div>
+</div></section><section class="step"><h2><span class="n">2</span>Duomenys guli pačiame kontakte</h2>
+<p>2026-12-06 kiekvienam kontaktui įrašėme progos laukus. Štai tikras kontaktas
+(paštas užtušuotas):</p>
+<div class="card mono">
+<div class="row"><span class="k">email</span><span class="v">k.a•••••••••@gmail.com</span></div>
+<div class="row"><span class="k">status</span><span class="v ok">subscribed</span></div>
+<div class="row"><span class="k">proga_1_data</span><span class="v hi">2025-12-18</span></div>
+<div class="row"><span class="k">proga_1_tipas</span><span class="v">Gimtadienis</span></div>
+<div class="row"><span class="k">proga_1_vardas</span><span class="v">Virginijos</span></div>
+<div class="row"><span class="k">proga_kreipinys</span><span class="v">Kristina</span></div>
+</div>
+<p class="note">Metai nesvarbūs - imame tik mėnesį ir dieną, nes gimtadienis kartojasi.
+Tikrinami visi trys progų laukai, ne tik pirmas.</p></section><section class="step"><h2><span class="n">3</span>Kas rytą 09:00 pasileidžia mūsų skriptas</h2>
+<p>Omnisend datų skaičiuoti nemoka: jo segmentuose datai yra tik „lygu", „prieš" ir „po",
+o ir tas mato tik pirmą progos lauką. Tad skaičiavimą darome mes.</p>
+<div class="term">
+<div class="t-head">VPS · kasdien 09:00</div>
+<pre>$ python3 _proga_daily.py --send
+siandien 2026-12-11 | taikinys <b>12-18</b> (po 7 d.)
+skaitom kontaktus is Omnisend...
+kontaktu su progomis: 9 098
+gimtadieniu 12-18: <b class="hi">13</b> | naujų siandien: 13
+   k.a•••••••••@gmail.com   2025-12-18  Virginijos</pre>
+</div>
+<p class="note">Tas pats žmogus tai pačiai progai per metus paimamas vieną kartą -
+išsiųstieji žymimi žurnale.</p></section><section class="step"><h2><span class="n">4</span>Kiekvienam rastam žmogui siunčiame įvykį</h2>
+<p>Į Omnisend keliauja ne laiškas, o signalas: „šitam kontaktui proga po 7 dienų".</p>
+<div class="card mono small">
+<pre>POST /api/events
+{
+  "eventName": "<b class="hi">proga_gimtadienis</b>",
+  "contact": { "email": "k.a•••••••••@gmail.com" },
+  "properties": {
+     "dienos_iki": 7,
+     "proga_data": "2025-12-18",
+     "gavejo_vardas": "Virginijos",
+     "kreipinys": "Kristina"
+  }
+}</pre>
+</div>
+<p class="note">Omnisend atsako <b>202</b>. Patikrinta gyvai gruodžio 11 d.</p></section><section class="step"><h2><span class="n">5</span>Įvykis paleidžia seką</h2>
+<p>Srautas Omnisende klauso būtent to įvykio. Gavęs jį, jis paima tą vieną kontaktą ir
+veda per tris laiškus:</p>
+<div class="tl">
+  <div class="tl-item" data-d="1">
+    <img src="e1.jpg" alt="E1">
+    <div class="tl-when">12-11 · likus 7 dienoms</div>
+    <div class="tl-sub">Iki gimtadienio liko 7 dienos</div>
+  </div>
+  <div class="tl-arrow" data-d="2">po 3 dienų</div>
+  <div class="tl-item" data-d="3">
+    <img src="e2.jpg" alt="E2">
+    <div class="tl-when">12-14 · likus 4 dienoms</div>
+    <div class="tl-sub">Liko 4 dienos - kokias gėles dovanosite?</div>
+  </div>
+  <div class="tl-arrow" data-d="4">po 2 dienų</div>
+  <div class="tl-item" data-d="5">
+    <img src="e3.jpg" alt="E3">
+    <div class="tl-when">12-16 · likus 2 dienoms</div>
+    <div class="tl-sub">Gimtadienis po 2 dienų - dar spėsite</div>
+  </div>
+  <div class="tl-arrow final" data-d="6">12-18</div>
+  <div class="tl-item cake" data-d="7"><div class="cake-ico">Gimtadienis</div></div>
+</div></section><section class="step"><h2><span class="n">6</span>Nupirko - seka nutrūksta</h2>
+<p>Į srautą įdėta išėjimo sąlyga <span class="mono">placed order</span>. Jei žmogus
+užsako po pirmo laiško, antro ir trečio jis nebegauna.</p>
+<div class="two">
+  <div class="box bad"><b>Be išėjimo sąlygos</b><span>žmogus, jau užsakęs gėles,
+  gauna dar du priminimus ir atsisako prenumeratos</span></div>
+  <div class="box good"><b>Su išėjimo sąlyga</b><span>seka sustoja tą pačią minutę,
+  kai atkeliauja užsakymas</span></div>
+</div></section><section class="step"><h2><span class="n">7</span>Ko dar trūksta, kad tai pradėtų veikti</h2>
+<div class="todo">
+  <div class="t"><span class="n">1</span><div><b>Testinis siuntimas</b>
+  į Luko adresą - pamatyti seką gyvai pašto dėžutėje</div></div>
+  <div class="t"><span class="n">2</span><div><b>Cron VPS'e</b> - be jo niekas nesiunčia
+  įvykio, o srautas tyliai laukia</div></div>
+  <div class="t"><span class="n">3</span><div><b>Įjungti srautą</b> Omnisende
+  (dabar <span class="off">isEnabled = false</span>)</div></div>
+</div>
+<p class="note">Srautas, 3 šablonai ir kasdienis variklis jau paruošti ir patikrinti.</p></section></main>
+<footer>Laiškų peržiūra: <a style="color:#f0a868" href="../visi.html">visi.html</a></footer>
+<script>
+const steps = Array.from(document.querySelectorAll('.step'));
+const auto = new URLSearchParams(location.search).has('auto');
+
+function reveal(step) {
+  step.classList.add('on');
+  step.querySelectorAll('[data-d]').forEach(el => {
+    setTimeout(() => el.classList.add('on'), 260 * parseInt(el.dataset.d, 10));
+  });
+}
+
+if (auto) {
+  let i = 0;
+  const tick = () => {
+    if (i >= steps.length) return;
+    const s = steps[i];
+    reveal(s);
+    s.scrollIntoView({behavior: 'smooth', block: 'center'});
+    const extra = s.querySelectorAll('[data-d]').length ? 3200 : 0;
+    i++;
+    setTimeout(tick, 5200 + extra);
+  };
+  setTimeout(tick, 900);
+} else {
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) reveal(e.target); });
+  }, {threshold: 0.25});
+  steps.forEach(s => io.observe(s));
+}
+</script>
+</body></html>
