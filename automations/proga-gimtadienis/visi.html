@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flowery - gimtadienio priminimų srautas</title>
+<style>
+ body { font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#eef1f4;
+        margin:0; padding:0 0 60px 0; color:#313131; }
+ header { background:#446084; color:#fff; padding:22px 18px 16px 18px; }
+ header h1 { margin:0 0 6px 0; font-size:20px; }
+ header p { margin:0; font-size:13px; color:#c9d4e3; line-height:1.5; }
+ nav { position:sticky; top:0; background:#fff; padding:10px 12px; border-bottom:1px solid #e2e8f0;
+       overflow-x:auto; white-space:nowrap; z-index:5; }
+ nav a { display:inline-block; margin-right:8px; padding:5px 11px; background:#f1f4f8;
+         border-radius:14px; color:#446084; font-size:13px; font-weight:600; text-decoration:none; }
+ section { max-width:760px; margin:22px auto 0 auto; background:#fff; border-radius:10px;
+           overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+ .head { padding:18px 20px 16px 20px; border-bottom:1px solid #f0eae2; }
+ .meta { font-size:12px; color:#7a828c; margin-bottom:6px; }
+ .cid { font-weight:bold; color:#446084; font-size:14px; }
+ .when { margin-left:6px; }
+ h2 { margin:0 0 6px 0; font-size:17px; line-height:1.35; }
+ .seg { font-size:13px; color:#8a929c; }
+ .status { margin-top:6px; font-size:12px; color:#7a9c59; font-weight:bold; }
+ .open { display:inline-block; margin-top:12px; padding:9px 18px; background:#d26e4b;
+         color:#fff; border-radius:20px; font-size:13px; font-weight:600; text-decoration:none; }
+ iframe { display:block; width:100%; border:0; background:#fff; }
+</style>
+<script>
+ function fit(f) {
+   try {
+     var d = f.contentWindow.document;
+     f.style.height = (d.documentElement.scrollHeight || d.body.scrollHeight) + 'px';
+     setTimeout(function () {
+       f.style.height = (d.documentElement.scrollHeight || d.body.scrollHeight) + 'px';
+     }, 900);
+   } catch (e) { f.style.height = '2400px'; }
+ }
+ window.addEventListener('resize', function () {
+   document.querySelectorAll('iframe').forEach(fit);
+ });
+</script>
+</head><body>
+<header>
+  <h1>Flowery - gimtadienio priminimų srautas</h1>
+  <p>Trys laiškai, kurie išeina likus 7, 4 ir 2 dienoms iki gimtadienio, kuriam žmogus jau yra
+  užsakęs gėlių. Nupirkus seka nutrūksta. Srautas Omnisende pastatytas IŠJUNGTAS.</p>
+</header>
+<nav><a href="#e1">E1</a> <a href="#e2">E2</a> <a href="#e3">E3</a></nav>
+<section id="e1">
+  <div class="head">
+    <div class="meta"><span class="cid">E1</span> <span class="when">Startas: likus 7 dienoms iki gimtadienio</span></div>
+    <h2>Iki gimtadienio liko 7 dienos</h2>
+    <div class="seg">Puokštė ar gėlių dėžutė? Skirkite laiko išsirinkti.</div>
+    <div class="status">Platus pasirinkimas, kainos nuo 36,51 Eur</div>
+    <a class="open" href="e1/email.html" target="_blank">Atidaryti atskirame lange</a>
+  </div>
+  <iframe src="e1/email.html" loading="lazy" title="e1"
+          sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+          onload="fit(this)"></iframe>
+</section><section id="e2">
+  <div class="head">
+    <div class="meta"><span class="cid">E2</span> <span class="when">Po 3 dienų: likus 4 dienoms</span></div>
+    <h2>Liko 4 dienos - kokias gėles dovanosite?</h2>
+    <div class="seg">Užsakykite dabar ir pasirinkite pristatymą gimtadienio dieną.</div>
+    <div class="status">Padeda apsispręsti, primena pristatymo datą</div>
+    <a class="open" href="e2/email.html" target="_blank">Atidaryti atskirame lange</a>
+  </div>
+  <iframe src="e2/email.html" loading="lazy" title="e2"
+          sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+          onload="fit(this)"></iframe>
+</section><section id="e3">
+  <div class="head">
+    <div class="meta"><span class="cid">E3</span> <span class="when">Po 2 dienų: likus 2 dienoms</span></div>
+    <h2>Gimtadienis po 2 dienų - dar spėsite</h2>
+    <div class="seg">Paskutinis priminimas pasirūpinti gimtadienio gėlėmis.</div>
+    <div class="status">Paskutinis priminimas, iškrenta nupirkus</div>
+    <a class="open" href="e3/email.html" target="_blank">Atidaryti atskirame lange</a>
+  </div>
+  <iframe src="e3/email.html" loading="lazy" title="e3"
+          sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+          onload="fit(this)"></iframe>
+</section>
+</body></html>
